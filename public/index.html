@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Sharing System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#"><span class="brand-icon">N</span> NotesHub</a>
+      <nav><a href="#browse">Browse Notes</a><a href="#upload">Share Notes</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">LEARN TOGETHER · GROW TOGETHER</p>
+        <h1>Good notes make<br><span>great learning.</span></h1>
+        <p class="hero-copy">Find useful study materials shared by students, or upload your own notes to help others.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#browse">Explore notes</a>
+          <a class="button button-outline" href="#upload">Share your notes</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front">
+          <div class="paper-label">STUDY NOTES</div>
+          <div class="paper-line wide"></div><div class="paper-line"></div>
+          <div class="paper-line medium"></div><div class="paper-highlight"></div>
+          <div class="paper-line wide"></div><div class="paper-line medium"></div>
+          <div class="paper-stamp">✓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Benefits">
+      <div><strong>Easy</strong><span>to share</span></div>
+      <div><strong>Quick</strong><span>to search</span></div>
+      <div><strong>Helpful</strong><span>for everyone</span></div>
+    </section>
+
+    <section class="content-section" id="browse">
+      <div class="section-heading">
+        <div><p class="eyebrow">STUDY LIBRARY</p><h2>Explore shared notes</h2>
+          <p class="muted">Search for notes by title, subject or contributor.</p></div>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Search notes or subjects..." aria-label="Search notes">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="All">All categories</option>
+          <option value="Programming">Programming</option>
+          <option value="Database">Database</option>
+          <option value="AI & ML">AI &amp; ML</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="button button-primary" id="searchButton">Search</button>
+      </div>
+      <p id="notesMessage" class="message" role="status"></p>
+      <div id="notesGrid" class="notes-grid"></div>
+    </section>
+
+    <section class="upload-section" id="upload">
+      <div class="upload-intro">
+        <p class="eyebrow">CONTRIBUTE TO THE COMMUNITY</p>
+        <h2>Share what<br>you've learned.</h2>
+        <p class="muted">Upload your study materials so other students can learn and prepare together.</p>
+        <div class="upload-tip">Accepted files: PDF, DOC, DOCX, PPT, PPTX and TXT. Maximum size: 10 MB.</div>
+      </div>
+      <form id="uploadForm" class="upload-card">
+        <h3>Upload a study note</h3>
+        <label>Note title <input name="title" required maxlength="120" placeholder="e.g. Python Unit 1 Notes"></label>
+        <div class="form-grid">
+          <label>Subject <input name="subject" required maxlength="80" placeholder="e.g. Python"></label>
+          <label>Category
+            <select name="category" required>
+              <option value="">Select category</option>
+              <option>Programming</option><option>Database</option><option>AI &amp; ML</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Description <textarea name="description" maxlength="500" rows="3" placeholder="Briefly describe these notes (optional)"></textarea></label>
+        <label>Your name <input name="uploadedBy" required maxlength="80" placeholder="Enter your name"></label>
+        <label class="file-label">Choose file <input name="noteFile" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"></label>
+        <button class="button button-primary full-width" type="submit" id="uploadButton">Upload note</button>
+        <p id="uploadMessage" class="message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>NotesHub · Share knowledge, support learning.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
